@@ -78,10 +78,11 @@ Nous appliquons ces trois méthodes sur **3 années de données quotidiennes** d
 ## 4. Structure du projet et lancement
 
 ```text
-moroccan-market-var/
+.
 ├── data/                         # Données brutes de la Bourse de Casablanca (CSV)
 ├── VaR_Marche_Marocain.ipynb     # Notebook Jupyter complet (simple et commenté)
 ├── requirements.txt              # Bibliothèques Python nécessaires
+├── LICENSE                       # Licence MIT
 └── README.md                     # Présentation théorique et cas d'étude
 ```
 
