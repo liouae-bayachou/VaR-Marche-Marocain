@@ -37,9 +37,7 @@ Une VaR n'a de sens que si l'on précise toujours :
 2. **VaR Paramétrique (ou Variance-Covariance)** :
    On suppose que les rendements suivent une **loi Normale** de moyenne $\mu$ et d'écart-type (volatilité) $\sigma$ :
 
-   ```math
-   \text{VaR}_{1-\alpha} = -(\mu + z_\alpha \cdot \sigma)
-   ```
+   $`\text{VaR}_{1-\alpha} = -(\mu + z_\alpha \cdot \sigma)`$
 
    avec $z_{0{,}05} \approx -1{,}645$ (pour 95 %) et $z_{0{,}01} \approx -2{,}326$ (pour 99 %).
    - *Avantage :* calcul immédiat et analytique.
