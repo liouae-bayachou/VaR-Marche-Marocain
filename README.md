@@ -11,13 +11,15 @@ La **Value-at-Risk (VaR)** mesure la **perte maximale potentielle** qu'un actif 
 
 Formellement, pour un rendement $R$ sur un horizon $\Delta t$ et un risque $\alpha$ (avec un niveau de confiance $1 - \alpha$, généralement **95 %** ou **99 %**), la VaR est le seuil tel que :
 
-$$P(R \le -\text{VaR}_{1-\alpha}) = \alpha$$
+$$
+P(R \le -\text{VaR}_{1-\alpha}) = \alpha
+$$
 
 > **Exemple concret :** Dire qu'un portefeuille de **100 000 MAD** a une **VaR journalière à 95 % de 1 500 MAD** (soit **1,5 %**) signifie qu'il y a **95 % de chances** que la perte sur une journée ne dépasse pas 1 500 MAD — et donc **5 % de chances** (environ 1 jour de bourse sur 20) de perdre davantage.
 
 ### Les 3 paramètres indispensables d'une VaR
 Une VaR n'a de sens que si l'on précise toujours :
-1. **Le niveau de confiance ($1 - \alpha$)** : le plus souvent **95 %** ($\alpha = 5\%$) ou **99 %** ($\alpha = 1\%$, norme réglementaire bancaire de Bâle).
+1. **Le niveau de confiance ($1 - \alpha$)** : le plus souvent **95 %** ($\alpha = 0{,}05$) ou **99 %** ($\alpha = 0{,}01$, norme réglementaire bancaire de Bâle).
 2. **L'horizon temporel ($\Delta t$)** : **1 jour** (trading / suivi quotidien), 10 jours (norme bancaire), ou 1 mois.
 3. **L'unité de mesure** : en pourcentage de perte (**%**) ou en devise (**MAD** pour un capital investi donné).
 
@@ -34,8 +36,12 @@ Une VaR n'a de sens que si l'on précise toujours :
 
 2. **VaR Paramétrique (ou Variance-Covariance)** :
    On suppose que les rendements suivent une **loi Normale** de moyenne $\mu$ et d'écart-type (volatilité) $\sigma$ :
-   $$\text{VaR}_{1-\alpha} = -(\mu + z_\alpha \cdot \sigma)$$
-   avec $z_{5\%} \approx -1{,}645$ (pour 95 %) et $z_{1\%} \approx -2{,}326$ (pour 99 %).
+
+   $$
+   \text{VaR}_{1-\alpha} = -(\mu + z_\alpha \cdot \sigma)
+   $$
+
+   avec $z_{0{,}05} \approx -1{,}645$ (pour 95 %) et $z_{0{,}01} \approx -2{,}326$ (pour 99 %).
    - *Avantage :* calcul immédiat et analytique.
    - *Limite :* sous-estime souvent les pertes extrêmes lorsque le marché présente des **queues épaisses** (*fat tails*) ou des chocs soudains.
 
@@ -46,13 +52,13 @@ Une VaR n'a de sens que si l'on précise toujours :
 
 ### Limites importantes à garder en tête
 - La VaR indique un **seuil de perte**, mais ne dit **pas combien on perd en moyenne lorsque ce seuil est dépassé** (ce rôle revient à l'*Expected Shortfall* / CVaR).
-- Les modèles doivent toujours être **vérifiés a posteriori (Backtesting)** : on compare les pertes réellement observées à la VaR prédite pour vérifier, à l'aide du **test statistique de Kupiec (POF)**, si la fréquence des dépassements (*exceptions*) est compatible avec le taux théorique ($\alpha = 5\%$ ou $1\%$).
+- Les modèles doivent toujours être **vérifiés a posteriori (Backtesting)** : on compare les pertes réellement observées à la VaR prédite pour vérifier, à l'aide du **test statistique de Kupiec (POF)**, si la fréquence des dépassements (*exceptions*) est compatible avec le taux théorique ($\alpha = 0{,}05$ ou $0{,}01$).
 
 ---
 
 ## 3. Cas d'étude : le marché financier marocain
 
-Nous appliquons ces trois méthodes sur **3 années de données quotidiennes** de la **Bourse de Casablanca** (du `06/12/2023` au `04/12/2026`, soit **736 séances**) présentes dans le dossier `data/` :
+Nous appliquons ces trois méthodes sur **3 années de données quotidiennes** extraites du site officiel de la **[Bourse de Casablanca](https://www.casablanca-bourse.com/)** (du `06/12/2023` au `04/12/2026`, soit **736 séances**) et stockées dans le dossier `data/` :
 
 - **Indice de marché :** `MASI` (Moroccan All Shares Index)
 - **Portefeuille équipondéré (20 % par titre) composé de 5 grandes capitalisations :**
@@ -62,7 +68,7 @@ Nous appliquons ces trois méthodes sur **3 années de données quotidiennes** d
   - `MNG` — Managem (Mines)
   - `MSA` — Marsa Maroc (Portuaire / Logistique)
 
-> **Note méthodologique sur les données :** Le cours brut de `MNG` contient une division du nominal par 10 (*stock split* 10:1) le `27/07/2026` ainsi qu'une séance sans cotation (`-`) le `02/11/2026`. Après correction de ces deux points, un contrôle systématique des 39 variations extrêmes ($|r| > 7\%$) face aux capitalisations boursières (`écart = 0,00 %`) confirme qu'il n'y a **aucune opération sur titre non ajustée** : les bornes observées à $\pm 9{,}99\%$ / $+10{,}00\%$ correspondent au couloir réglementaire de variation journalière ($\pm 10\%$) de la Bourse de Casablanca.
+> **Note méthodologique sur les données :** Le cours brut de `MNG` contient une division du nominal par 10 (*stock split* 10:1) le `27/07/2026` ainsi qu'une séance sans cotation (`-`) le `02/11/2026`. Après correction de ces deux points, un contrôle systématique des 39 variations extrêmes ($|r| > 7$ %) face aux capitalisations boursières (`écart = 0,00 %`) confirme qu'il n'y a **aucune opération sur titre non ajustée** : les bornes observées à $\pm 9{,}99$ % / $+10{,}00$ % correspondent au couloir réglementaire de variation journalière ($\pm 10$ %) de la Bourse de Casablanca.
 
 ### Principaux résultats (synthèse du notebook)
 - **VaR journalière sur le `MASI` (pour 100 000 MAD investis) :** entre **1 346 et 1 518 MAD à 95 %** (`1,35 %` à `1,52 %`), et entre **2 142 et 2 688 MAD à 99 %** (`2,14 %` à `2,69 %`) selon la méthode.
